@@ -1,0 +1,29 @@
+import java.util.*;
+public class Almacen {
+    private Paquete[][] muelle = new Paquete[3][3];
+    private HashSet<String> registroSeguridad  = new HashSet<>();
+    private ArrayList<Paquete> colaSalida = new ArrayList<>();
+    private HashMap<String, Integer> estadisticas = new HashMap<>();
+
+    public boolean recibirPaquete(Paquete p) {
+        if (registroSeguridad.contains(p.getCodigo())) {
+            System.out.println("Paquete duplicado detectado: " + p.getCodigo());
+            return false;
+        }
+
+        // Buscar primera posición libre en el muelle
+        for (int i = 0; i < muelle.length; i++) {
+            for (int j = 0; j < muelle[i].length; j++) {
+                if (muelle[i][j] == null) {
+                    muelle[i][j] = p;
+                    registroSeguridad.add(p.getCodigo());
+                    System.out.println("Paquete recibido: " + p);
+                    return true;
+                }
+            }
+        }
+
+        System.out.println("Muelle lleno. No se pudo recibir el paquete: " + p.getCodigo());
+        return false;
+    }
+}
