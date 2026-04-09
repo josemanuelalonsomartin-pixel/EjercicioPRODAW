@@ -29,4 +29,7 @@ public class Paquete {
                 '}';
     }
 
+    public String getDestino() {
+        return destino;
+    }
 }

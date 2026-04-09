@@ -26,4 +26,18 @@ public class Almacen {
         System.out.println("Muelle lleno. No se pudo recibir el paquete: " + p.getCodigo());
         return false;
     }
+
+    public void enviarACamion(int fila, int col){
+        int contador = 0;
+        if (muelle[fila][col] != null){
+            Paquete p = muelle[fila][col];
+            colaSalida.add(muelle[fila][col]);
+            muelle[fila][col] = null;
+            contador = estadisticas.getOrDefault(p.getDestino(), 0);
+            estadisticas.put(p.getDestino(), contador +1);
+        }
+
+
+
+    }
 }
