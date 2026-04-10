@@ -5,7 +5,7 @@ public class Almacen {
     private ArrayList<Paquete> colaSalida = new ArrayList<>();
     private HashMap<String, Integer> estadisticas = new HashMap<>();
 
-    public boolean recibirPaquete(Paquete p) {
+    public boolean recibirPaquete(Paquete p, int col, int fila) {
         if (registroSeguridad.contains(p.getCodigo())) {
             System.out.println("Paquete duplicado detectado: " + p.getCodigo());
             return false;
@@ -36,8 +36,20 @@ public class Almacen {
             contador = estadisticas.getOrDefault(p.getDestino(), 0);
             estadisticas.put(p.getDestino(), contador +1);
         }
+        }
+    public void mantenimientoSeguridad(double pesoMaximo) {
+        Iterator<Paquete> it = colaSalida.iterator();
 
+        while (it.hasNext()) {
+            Paquete p = it.next();
 
+            if (p.getPeso() > pesoMaximo) {
+                it.remove();
+            }
+        }
+    }
 
+    public HashMap<String, Integer> getEstadisticas() {
+        return estadisticas;
     }
 }
